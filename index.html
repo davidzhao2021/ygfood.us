@@ -150,6 +150,20 @@
         .nav a:hover {
             background: #004d99;
         }
+        .nav-cat {
+            grid-column: 1 / -1;
+            font-size: 14px;
+            font-weight: bold;
+            color: #0066cc;
+            padding: 6px 2px 0;
+            text-align: left;
+        }
+        .nav-cat span {
+            color: #888;
+            font-weight: normal;
+            font-size: 12px;
+            margin-left: 6px;
+        }
         /* ===== 页面最上面的接龙提示（红色） ===== */
         .top-tip {
             text-align: center;
@@ -265,6 +279,19 @@
         .menu-popup-list {
             display: block;
         }
+        .menu-popup-list .menu-cat {
+            padding: 14px 20px 6px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #0066cc;
+            background: #f5f9ff;
+        }
+        .menu-popup-list .menu-cat span {
+            color: #888;
+            font-weight: normal;
+            font-size: 12px;
+            margin-left: 6px;
+        }
         .menu-popup-list a {
             display: flex;
             align-items: center;
@@ -292,14 +319,6 @@
             background: #f5f9ff;
         }
 
-        /* 最后一行只有2个时居中 */
-        .nav a:nth-last-child(1):nth-child(3n+2) {
-            grid-column: 2;
-        }
-        /* 最后一行只有1个时居中 */
-        .nav a:nth-last-child(1):nth-child(3n+1) {
-            grid-column: 2;
-        }
         #menuBtn {
             position: fixed;
             bottom: 25px;
@@ -347,23 +366,26 @@
 <body>
     <p class="top-tip">如果从群公告点开网页，为了更方便的接龙，点击右上角 "···" 再点 "默认浏览器打开"。</p>
     <div class="nav">
+        <div class="nav-cat">甜品点心 <span>5 家</span></div>
         <a href="#baoshifu">鲍师傅</a>
-        <a href="#biaomei" class="new" data-new-since="2026-11-27">表妹螺蛳粉</a>
-        <a href="#dawei" class="new" data-new-since="2026-11-27">大味</a>
-        <a href="#erhou">二猴烧鸡</a>
         <a href="#guangfangyuan" class="new" data-new-since="2026-11-27">广芳园鸡蛋仔</a>
         <a href="#huaxiaoxiao">花小小</a>
-        <a href="#huoshangmian">火上面</a>
-        <a href="#laoshan">老陕西安美食</a>
-        <a href="#liangpiwang">凉皮王</a>
         <a href="#lianxing">连杏双皮奶</a>
-        <a href="#liyubai">李与白包子铺</a>
-        <a href="#maishu" class="new" data-new-since="2026-11-28">麦叔肠粉</a>
         <a href="#papa" class="new" data-new-since="2026-11-28">PAPA酥饼</a>
-        <a href="#xiebao" class="new" data-new-since="2026-11-27">蟹宝</a>
+        <div class="nav-cat">卤味熟食 <span>4 家</span></div>
+        <a href="#erhou">二猴烧鸡</a>
         <a href="#yazhaifuren">鸭寨夫人</a>
         <a href="#zhengxin">正新鸡排</a>
         <a href="#ziyan">紫燕百味鸡</a>
+        <div class="nav-cat">粉面主食 <span>8 家</span></div>
+        <a href="#biaomei" class="new" data-new-since="2026-11-27">表妹螺蛳粉</a>
+        <a href="#dawei" class="new" data-new-since="2026-11-27">大味</a>
+        <a href="#huoshangmian">火上面</a>
+        <a href="#laoshan">老陕西安美食</a>
+        <a href="#liangpiwang">凉皮王</a>
+        <a href="#liyubai">李与白包子铺</a>
+        <a href="#maishu" class="new" data-new-since="2026-11-28">麦叔肠粉</a>
+        <a href="#xiebao" class="new" data-new-since="2026-11-27">蟹宝</a>
     </div>
     <h2 id="baoshifu">鲍师傅</h2>
     <div class="carousel-wrap" data-carousel>
@@ -372,22 +394,6 @@
             <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/bao2.jpg" alt="鲍师傅" loading="lazy" decoding="async">
             <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/bao3.jpg" alt="鲍师傅" loading="lazy" decoding="async">
             <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/bao4.jpg" alt="鲍师傅" loading="lazy" decoding="async">
-        </div>
-        <button class="carousel-btn prev" type="button" aria-label="上一张">‹</button>
-        <button class="carousel-btn next" type="button" aria-label="下一张">›</button>
-        <div class="carousel-dots"></div>
-    </div>
-    <h2 id="biaomei">表妹螺蛳粉</h2>
-    <p class="shop-note">粉和料分开装，回家煮。</p>
-    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/biaomei.jpg" alt="表妹螺蛳粉" style="max-width:100%;" loading="lazy" decoding="async">
-    <h2 id="dawei">大味</h2>
-    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/dawei.jpg" alt="大味" style="max-width:100%;" loading="lazy" decoding="async">
-    <h2 id="erhou">二猴烧鸡</h2>
-    <p class="shop-note">真空包装。</p>
-    <div class="carousel-wrap" data-carousel>
-        <div class="menu-carousel">
-            <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/erhou1_n.jpg" alt="二猴烧鸡" loading="lazy" decoding="async">
-            <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/erhou2_n.jpg" alt="二猴烧鸡" loading="lazy" decoding="async">
         </div>
         <button class="carousel-btn prev" type="button" aria-label="上一张">‹</button>
         <button class="carousel-btn next" type="button" aria-label="下一张">›</button>
@@ -406,29 +412,8 @@
     </div>
     <h2 id="huaxiaoxiao">花小小</h2>
     <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/huaxiaoxiao.jpg" alt="花小小" style="max-width:100%;" loading="lazy" decoding="async">
-    <h2 id="huoshangmian">火上面</h2>
-    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/huoshangmian_n.jpg" alt="火上面" style="max-width:100%;" loading="lazy" decoding="async">
-    <h2 id="laoshan">老陕西安美食</h2>
-    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/laoshan_n.jpg" alt="老陕西安美食" style="max-width:100%;" loading="lazy" decoding="async">
-    <h2 id="liangpiwang">凉皮王</h2>
-    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/liangpiwang_n.jpg" alt="凉皮王" style="max-width:100%;" loading="lazy" decoding="async">
     <h2 id="lianxing">连杏双皮奶</h2>
     <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/shuangpinai.jpg" alt="连杏双皮奶" style="max-width:100%;" loading="lazy" decoding="async">
-    <h2 id="liyubai">李与白包子铺</h2>
-    <p class="shop-note">包子都是冷藏的，需蒸熟。</p>
-    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/libai_n.jpg" alt="李与白包子铺" style="max-width:100%;" loading="lazy" decoding="async">
-    <h2 id="maishu">麦叔肠粉</h2>
-    <div class="carousel-wrap" data-carousel>
-        <div class="menu-carousel">
-            <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/changfen1a.jpg" alt="麦叔肠粉" loading="lazy" decoding="async">
-            <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/changfen1b.jpg" alt="麦叔肠粉" loading="lazy" decoding="async">
-            <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/changfen1c.jpg" alt="麦叔肠粉" loading="lazy" decoding="async">
-            <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/changfen2.jpg" alt="麦叔肠粉" loading="lazy" decoding="async">
-        </div>
-        <button class="carousel-btn prev" type="button" aria-label="上一张">‹</button>
-        <button class="carousel-btn next" type="button" aria-label="下一张">›</button>
-        <div class="carousel-dots"></div>
-    </div>
     <h2 id="papa">PAPA酥饼</h2>
     <div class="carousel-wrap" data-carousel>
         <div class="menu-carousel">
@@ -439,8 +424,17 @@
         <button class="carousel-btn next" type="button" aria-label="下一张">›</button>
         <div class="carousel-dots"></div>
     </div>
-    <h2 id="xiebao">蟹宝</h2>
-    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/xiebao.jpg" alt="蟹宝" style="max-width:100%;" loading="lazy" decoding="async">
+    <h2 id="erhou">二猴烧鸡</h2>
+    <p class="shop-note">真空包装。</p>
+    <div class="carousel-wrap" data-carousel>
+        <div class="menu-carousel">
+            <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/erhou1_n.jpg" alt="二猴烧鸡" loading="lazy" decoding="async">
+            <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/erhou2_n.jpg" alt="二猴烧鸡" loading="lazy" decoding="async">
+        </div>
+        <button class="carousel-btn prev" type="button" aria-label="上一张">‹</button>
+        <button class="carousel-btn next" type="button" aria-label="下一张">›</button>
+        <div class="carousel-dots"></div>
+    </div>
     <h2 id="yazhaifuren">鸭寨夫人</h2>
     <p class="shop-note">真空包装。</p>
     <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/yazhai_n.jpg" alt="鸭寨夫人" style="max-width:100%;" loading="lazy" decoding="async">
@@ -457,7 +451,35 @@
     </div>
     <h2 id="ziyan">紫燕百味鸡</h2>
     <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/ziyan_nn.jpg" alt="紫燕百味鸡" style="max-width:100%;" loading="lazy" decoding="async">
-        <button id="menuBtn" title="总菜单">总菜单</button>
+    <h2 id="biaomei">表妹螺蛳粉</h2>
+    <p class="shop-note">粉和料分开装，回家煮。</p>
+    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/biaomei.jpg" alt="表妹螺蛳粉" style="max-width:100%;" loading="lazy" decoding="async">
+    <h2 id="dawei">大味</h2>
+    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/dawei.jpg" alt="大味" style="max-width:100%;" loading="lazy" decoding="async">
+    <h2 id="huoshangmian">火上面</h2>
+    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/huoshangmian_n.jpg" alt="火上面" style="max-width:100%;" loading="lazy" decoding="async">
+    <h2 id="laoshan">老陕西安美食</h2>
+    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/laoshan_n.jpg" alt="老陕西安美食" style="max-width:100%;" loading="lazy" decoding="async">
+    <h2 id="liangpiwang">凉皮王</h2>
+    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/liangpiwang_n.jpg" alt="凉皮王" style="max-width:100%;" loading="lazy" decoding="async">
+    <h2 id="liyubai">李与白包子铺</h2>
+    <p class="shop-note">包子都是冷藏的，需蒸熟。</p>
+    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/libai_n.jpg" alt="李与白包子铺" style="max-width:100%;" loading="lazy" decoding="async">
+    <h2 id="maishu">麦叔肠粉</h2>
+    <div class="carousel-wrap" data-carousel>
+        <div class="menu-carousel">
+            <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/changfen1a.jpg" alt="麦叔肠粉" loading="lazy" decoding="async">
+            <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/changfen1b.jpg" alt="麦叔肠粉" loading="lazy" decoding="async">
+            <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/changfen1c.jpg" alt="麦叔肠粉" loading="lazy" decoding="async">
+            <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/changfen2.jpg" alt="麦叔肠粉" loading="lazy" decoding="async">
+        </div>
+        <button class="carousel-btn prev" type="button" aria-label="上一张">‹</button>
+        <button class="carousel-btn next" type="button" aria-label="下一张">›</button>
+        <div class="carousel-dots"></div>
+    </div>
+    <h2 id="xiebao">蟹宝</h2>
+    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/xiebao.jpg" alt="蟹宝" style="max-width:100%;" loading="lazy" decoding="async">
+        <button id="menuBtn" title="菜单">菜单</button>
     <div id="menuPopup" aria-hidden="true">
         <div class="menu-popup-sheet">
             <div class="menu-popup-handle"></div>
@@ -467,23 +489,26 @@
             </div>
             <a href="#" class="to-top">↑ 回到顶部</a>
             <div class="menu-popup-list">
+            <div class="menu-cat">甜品点心 <span>5 家</span></div>
             <a href="#baoshifu" data-letter="B">鲍师傅</a>
-            <a href="#biaomei" data-letter="B" class="new" data-new-since="2026-11-27">表妹螺蛳粉</a>
-            <a href="#dawei" data-letter="D" class="new" data-new-since="2026-11-27">大味</a>
-            <a href="#erhou" data-letter="E">二猴烧鸡</a>
             <a href="#guangfangyuan" data-letter="G" class="new" data-new-since="2026-11-27">广芳园鸡蛋仔</a>
             <a href="#huaxiaoxiao" data-letter="H">花小小</a>
-            <a href="#huoshangmian" data-letter="H">火上面</a>
-            <a href="#laoshan" data-letter="L">老陕西安美食</a>
-            <a href="#liangpiwang" data-letter="L">凉皮王</a>
             <a href="#lianxing" data-letter="L">连杏双皮奶</a>
-            <a href="#liyubai" data-letter="L">李与白包子铺</a>
-            <a href="#maishu" data-letter="M" class="new" data-new-since="2026-11-28">麦叔肠粉</a>
             <a href="#papa" data-letter="P" class="new" data-new-since="2026-11-28">PAPA酥饼</a>
-            <a href="#xiebao" data-letter="X" class="new" data-new-since="2026-11-27">蟹宝</a>
+            <div class="menu-cat">卤味熟食 <span>4 家</span></div>
+            <a href="#erhou" data-letter="E">二猴烧鸡</a>
             <a href="#yazhaifuren" data-letter="Y">鸭寨夫人</a>
             <a href="#zhengxin" data-letter="Z">正新鸡排</a>
             <a href="#ziyan" data-letter="Z">紫燕百味鸡</a>
+            <div class="menu-cat">粉面主食 <span>8 家</span></div>
+            <a href="#biaomei" data-letter="B" class="new" data-new-since="2026-11-27">表妹螺蛳粉</a>
+            <a href="#dawei" data-letter="D" class="new" data-new-since="2026-11-27">大味</a>
+            <a href="#huoshangmian" data-letter="H">火上面</a>
+            <a href="#laoshan" data-letter="L">老陕西安美食</a>
+            <a href="#liangpiwang" data-letter="L">凉皮王</a>
+            <a href="#liyubai" data-letter="L">李与白包子铺</a>
+            <a href="#maishu" data-letter="M" class="new" data-new-since="2026-11-28">麦叔肠粉</a>
+            <a href="#xiebao" data-letter="X" class="new" data-new-since="2026-11-27">蟹宝</a>
             </div>
         </div>
     </div>
