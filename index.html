@@ -437,6 +437,7 @@
     <h2 id="dawei">大味</h2>
     <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/dawei.jpg" alt="大味" style="max-width:100%;" loading="lazy" decoding="async">
     <h2 id="huoshangmian">火上面</h2>
+    <p class="shop-note">外卖只有大份。</p>
     <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/huoshangmian_n.jpg" alt="火上面" style="max-width:100%;" loading="lazy" decoding="async">
     <h2 id="laoshan">老陕西安美食</h2>
     <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/laoshan_n.jpg" alt="老陕西安美食" style="max-width:100%;" loading="lazy" decoding="async">
@@ -446,6 +447,7 @@
     <p class="shop-note">包子都是冷藏的，需蒸熟。</p>
     <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/libai_n.jpg" alt="李与白包子铺" style="max-width:100%;" loading="lazy" decoding="async">
     <h2 id="maishu">麦叔肠粉</h2>
+    <p class="shop-note">外卖只有大份。</p>
     <div class="carousel-wrap" data-carousel>
         <div class="menu-carousel">
             <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/changfen1a.jpg" alt="麦叔肠粉" loading="lazy" decoding="async">
@@ -498,6 +500,29 @@
                 menuBtn.style.display = "none";
             }
         };
+        // 切 App 回来后保持原样：相册停在哪张、页面停在哪，都记在 sessionStorage（关掉页面即失效）
+        function storeGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+        function storeSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+        var scrollSaveTicking = false;
+        window.addEventListener("scroll", function() {
+            if (scrollSaveTicking) return;
+            scrollSaveTicking = true;
+            requestAnimationFrame(function() {
+                storeSet("ygfood-scroll-y", String(window.scrollY || document.documentElement.scrollTop || 0));
+                scrollSaveTicking = false;
+            });
+        }, { passive: true });
+        function restoreScroll() {
+            if (location.hash) return; // 从导航锚点进来的，让浏览器自己跳
+            var y = storeGet("ygfood-scroll-y");
+            if (y === null) return;
+            var n = parseInt(y, 10);
+            if (!isNaN(n) && n > 0) window.scrollTo(0, n);
+        }
+        window.addEventListener("load", function() {
+            restoreScroll();
+            setTimeout(restoreScroll, 500); // 图片陆续加载会顶动页面，再校准一次
+        });
     </script>
     <script>
         // 菜单相册：滑动 / 箭头 / 圆点 / 计数（与 YG Sports 球鞋相册同一套）
@@ -508,6 +533,22 @@
             const prev = wrap.querySelector(".carousel-btn.prev");
             const next = wrap.querySelector(".carousel-btn.next");
             let index = 0;
+            // 记住这家店上次看到第几张，切 App 回来接着看
+            function sectionId() {
+                var node = wrap.previousElementSibling;
+                while (node) {
+                    if (node.tagName === "H2") return node.id;
+                    node = node.previousElementSibling;
+                }
+                return "";
+            }
+            var storeKey = "carousel-" + sectionId();
+            var saved = storeGet(storeKey);
+            if (saved !== null) {
+                var n = parseInt(saved, 10);
+                if (!isNaN(n) && n >= 0 && n < slides.length) index = n;
+            }
+            var savedIndex = index;
 
             slides.forEach(function(_, i) {
                 const d = document.createElement("button");
@@ -532,6 +573,7 @@
                 dots.forEach(function(d, i) { d.classList.toggle("active", i === index); });
                 if (prev) prev.style.opacity = index === 0 ? "0.35" : "1";
                 if (next) next.style.opacity = index === slides.length - 1 ? "0.35" : "1";
+                if (index !== savedIndex) { savedIndex = index; storeSet(storeKey, String(index)); }
             }
             let ticking = false;
             track.addEventListener("scroll", function() {
@@ -547,6 +589,7 @@
             if (prev) prev.onclick = function() { goTo(index - 1); };
             if (next) next.onclick = function() { goTo(index + 1); };
             render();
+            if (index !== 0) track.scrollTo({ left: index * stepWidth(), behavior: "auto" });
         });
     </script>
     <script>
