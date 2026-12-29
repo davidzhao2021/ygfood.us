@@ -164,14 +164,6 @@
             padding: 6px 2px 0;
             text-align: left;
         }
-        /* ===== 页面最上面的接龙提示（红色） ===== */
-        .top-tip {
-            text-align: center;
-            color: #e53935;
-            font-size: 15px;
-            font-weight: bold;
-            margin: 4px 0 0;
-        }
         /* ===== 餐厅名下方的备注行 ===== */
         .shop-note {
             text-align: center;
@@ -181,8 +173,7 @@
             margin: -8px 0 4px;
         }
         /* ===== 导航里新餐厅名字后面的红色“新” ===== */
-        .nav a.new::after,
-        .menu-popup-sheet a.new::after {
+        .nav a.new::after {
             content: "新";
             display: inline-block;
             background: #e53935;
@@ -195,121 +186,18 @@
             margin-left: 4px;
             vertical-align: 1px;
         }
-        /* ===== 右下角菜单按钮弹出的全部餐厅 ===== */
-        #menuPopup {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.45);
-            backdrop-filter: blur(3px);
-            -webkit-backdrop-filter: blur(3px);
-            z-index: 1000;
-            visibility: hidden;
-            opacity: 0;
-            transition: opacity 0.3s ease, visibility 0s linear 0.3s;
-        }
-        #menuPopup.open {
-            visibility: visible;
-            opacity: 1;
-            transition: opacity 0.3s ease;
-        }
-        .menu-popup-sheet {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            max-height: 82vh;
-            overflow-y: auto;
-            background: #fff;
-            border-radius: 20px 20px 0 0;
-            padding: 0 0 calc(12px + env(safe-area-inset-bottom));
-            -webkit-overflow-scrolling: touch;
-            box-shadow: 0 -8px 30px rgba(0,0,0,0.18);
-            transform: translateY(100%);
-            transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1);
-        }
-        #menuPopup.open .menu-popup-sheet {
-            transform: translateY(0);
-        }
-        .menu-popup-handle {
-            width: 40px;
-            height: 5px;
-            border-radius: 3px;
-            background: #dfe3e8;
-            margin: 10px auto 2px;
-            flex-shrink: 0;
-        }
-        .menu-popup-head {
-            position: sticky;
-            top: 0;
-            background: #fff;
-            z-index: 1;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 8px 18px;
-            font-size: 17px;
-            font-weight: bold;
-            color: #0066cc;
-            border-bottom: 1px solid #eee;
-        }
-        .menu-popup-head button {
-            width: 36px;
-            height: 36px;
-            border: none;
-            border-radius: 50%;
-            background: #f0f0f0;
-            color: #333;
-            font-size: 22px;
-            line-height: 1;
-            cursor: pointer;
-        }
-        .menu-popup-sheet a {
-            display: block;
-            padding: 14px 18px;
-            font-size: 16px;
-            color: #222;
-            text-decoration: none;
-            border-bottom: 1px solid #f0f0f0;
-        }
-        .menu-popup-sheet a.to-top {
-            color: #0066cc;
-            font-weight: bold;
-        }
-        /* 餐厅纵向排列，上下滑动选择 */
-        .menu-popup-list {
-            display: block;
-        }
-        .menu-popup-list a {
-            display: flex;
-            align-items: center;
-            padding: 15px 20px;
-            font-size: 16px;
-            text-align: left;
-        }
-        .menu-popup-list a::before {
-            content: attr(data-letter);
-            width: 14px;
-            text-align: center;
-            font-size: 14px;
-            font-weight: bold;
-            color: #0066cc;
-            margin-right: 14px;
-        }
-        .menu-popup-list a:active {
-            background: #f5f9ff;
-        }
-
-        #menuBtn {
+        /* ===== 一键回顶按钮（与 ygsports 一样） ===== */
+        #backToTop {
             position: fixed;
             bottom: 25px;
             right: 25px;
-            height: 52px;
-            padding: 0 20px;
+            width: 60px;
+            height: 60px;
             background: #ffd400;
             color: #222;
             border: none;
-            border-radius: 26px;
-            font-size: 16px;
+            border-radius: 50%;
+            font-size: 28px;
             font-weight: bold;
             cursor: pointer;
             box-shadow: 0 4px 12px rgba(0,0,0,0.25);
@@ -317,7 +205,7 @@
             z-index: 999;
             transition: background 0.2s, transform 0.2s;
         }
-        #menuBtn:hover {
+        #backToTop:hover {
             background: #ffbf00;
             transform: scale(1.1);
         }
@@ -333,12 +221,12 @@
                 font-size: 13px;
                 padding: 8px 4px;
             }
-            #menuBtn {
+            #backToTop {
                 bottom: 20px;
                 right: 18px;
-                height: 48px;
-                padding: 0 16px;
-                font-size: 15px;
+                width: 54px;
+                height: 54px;
+                font-size: 25px;
             }
         }
 
@@ -354,26 +242,11 @@
         .carousel-btn:hover { background: rgba(51,51,59,.95); }
         .carousel-dots button { background: #c9c9d1; }
         .carousel-dots button.active { background: linear-gradient(180deg, #e8c95a, #c9a227); }
-        #menuBtn { background: linear-gradient(180deg, #e8c95a, #c9a227); color: #1c1c21; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
-        #menuBtn:hover { background: linear-gradient(180deg, #f6e27a, #d4af37); }
-        .menu-popup-head { color: #a07d1e; }
-        .menu-popup-sheet a.to-top { color: #a07d1e; }
-        .menu-popup-list a::before { color: #c9a227; }
-        .menu-popup-list a:active { background: #faf3dd; }
         @media (prefers-color-scheme: dark) {
             body { background: #26313f; color: #eef3f9; }
-            .top-tip { color: #ff8a80; }
             .shop-note { color: #eef3f9; }
             .carousel-dots button { background: #46586e; }
             .carousel-dots button.active { background: linear-gradient(180deg, #e8c95a, #c9a227); }
-            .menu-popup-sheet { background: #314154; box-shadow: 0 -8px 30px rgba(0,0,0,.5); }
-            .menu-popup-handle { background: #46586e; }
-            .menu-popup-head { background: #314154; color: #e8c95a; border-bottom-color: #46586e; }
-            .menu-popup-head button { background: #33445a; color: #eef3f9; }
-            .menu-popup-sheet a { color: #eef3f9; border-bottom-color: #46586e; }
-            .menu-popup-sheet a.to-top { color: #e8c95a; }
-            .menu-popup-list a::before { color: #e8c95a; }
-            .menu-popup-list a:active { background: #33445a; }
         }
 
         /* ===== 卡片滑动模式 2026-12-29：菜单图变卡片左右滑，卡上不加文字（与 ygsports 鞋卡同款） ===== */
@@ -389,10 +262,23 @@
         @media (max-width: 500px) {
             .menu-carousel { padding: 12px 2px 14px; }
         }
+
+        /* ===== 横幅 + 导航统一 ygsports 风格 2026-12-29 ===== */
+        .hero { background: linear-gradient(150deg, #33333b 0%, #43434d 55%, #55555f 100%); border: 1px solid #6a6a75; border-radius: 18px; padding: 26px 18px; margin: 6px 0 14px; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+        .hero h1 { font-size: 44px; letter-spacing: 2px; margin: 0; background: linear-gradient(180deg, #f6e27a 0%, #d4af37 55%, #aa8a2e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .nav { background: #f5f9ff; border: 1px solid #d0e3ff; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,60,130,.18); }
+        .nav-cat { background: none; -webkit-background-clip: initial; background-clip: initial; color: #a07d1e; }
+        .nav a { background: #0066cc; color: white; font-weight: normal; box-shadow: none; }
+        .nav a:hover { background: #004d99; }
+        .nav a.active { background: linear-gradient(180deg, #e8c95a, #c9a227); color: #1c1c21; font-weight: bold; }
+        @media (prefers-color-scheme: dark) {
+            .nav { background: #314154; border-color: #46586e; }
+            .nav-cat { color: #e8c95a; }
+        }
     </style>
 </head>
 <body>
-    <p class="top-tip">如果从群公告点开网页，为了更方便的接龙，点击右上角 "···" 再点 "默认浏览器打开"。</p>
+    <div class="hero"><h1>YG Food</h1></div>
         <div class="nav">
         <div class="nav-cat">甜品点心</div>
         <a href="#baoshifu" class="new" data-new-since="2026-12-24">鲍师傅</a>
@@ -626,48 +512,18 @@
         </div>
         <div class="carousel-dots"></div>
     </div>
-            <button id="menuBtn" title="菜单">菜单</button>
-    <div id="menuPopup" aria-hidden="true">
-        <div class="menu-popup-sheet">
-            <div class="menu-popup-handle"></div>
-            <div class="menu-popup-head">
-                <span>全部餐厅</span>
-                <button id="menuPopupClose" type="button" aria-label="关闭">×</button>
-            </div>
-            <a href="#" class="to-top">↑ 回到顶部</a>
-            <div class="menu-popup-list">
-            <a href="#baoshifu" data-letter="B" class="new" data-new-since="2026-12-24">鲍师傅</a>
-            <!-- <a href="#baozaihuang" data-letter="B" class="new" data-new-since="2026-11-30">煲仔皇</a> -->
-            <a href="#biaomei" data-letter="B" class="new" data-new-since="2026-11-27">表妹螺蛳粉</a>
-            <a href="#dawei" data-letter="D" class="new" data-new-since="2026-12-24">大味-上海菜</a>
-            <a href="#erhou" data-letter="E">二猴烧鸡</a>
-            <a href="#guangfangyuan" data-letter="G" class="new" data-new-since="2026-11-27">广芳园鸡蛋仔</a>
-            <a href="#huaxiaoxiao" data-letter="H">花小小</a>
-            <a href="#huoshangmian" data-letter="H">火上面</a>
-            <!-- <a href="#laoshan" data-letter="L">老陕西安美食</a> -->
-            <!-- <a href="#liangpiwang" data-letter="L">凉皮王</a> -->
-            <a href="#lianxing" data-letter="L">连杏双皮奶</a>
-            <a href="#liyubai" data-letter="L">李与白包子铺</a>
-            <!-- <a href="#luoxiaodu" data-letter="L" class="new" data-new-since="2026-11-29">螺小杜</a> -->
-            <!-- <a href="#maishu" data-letter="M" class="new" data-new-since="2026-11-28">麦叔肠粉</a> -->
-            <a href="#papa" data-letter="P" class="new" data-new-since="2026-11-28">PAPA酥饼</a>
-            <a href="#wenzhou" data-letter="W" class="new" data-new-since="2026-12-24">温州美食</a>
-            <a href="#xiebao" data-letter="X" class="new" data-new-since="2026-11-27">蟹宝</a>
-            <!-- <a href="#xijiade" data-letter="X" class="new" data-new-since="2026-11-29">喜家德</a> -->
-            <a href="#yazhaifuren" data-letter="Y" class="new" data-new-since="2026-12-24">鸭寨夫人</a>
-            <a href="#zhengxin" data-letter="Z">正新鸡排</a>
-            <a href="#ziyan" data-letter="Z">紫燕百味鸡</a>
-            </div>
-        </div>
-    </div>
+    <button id="backToTop" title="回到顶部">↑</button>
     <script>
-        const menuBtn = document.getElementById("menuBtn");
+        const backBtn = document.getElementById("backToTop");
         window.onscroll = function() {
             if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
-                menuBtn.style.display = "block";
+                backBtn.style.display = "block";
             } else {
-                menuBtn.style.display = "none";
+                backBtn.style.display = "none";
             }
+        };
+        backBtn.onclick = function() {
+            window.scrollTo(0, 0);
         };
         // 切 App 回来后保持原样：相册停在哪张、页面停在哪，都记在 sessionStorage（关掉页面即失效）
         function storeGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
@@ -808,8 +664,11 @@
             return prevHeading(el);
         }
         // 1) 顶部导航点击：哪家餐厅被点了
-        document.querySelectorAll(".nav a, .menu-popup-sheet a:not(.to-top)").forEach(function(a) {
+        document.querySelectorAll(".nav a").forEach(function(a) {
             a.addEventListener("click", function() {
+                document.querySelectorAll(".nav a").forEach(function(x) {
+                    x.classList.toggle("active", x.getAttribute("href") === a.getAttribute("href"));
+                });
                 ygTrack("restaurant_nav_click", {
                     restaurant_id: a.getAttribute("href").replace("#", ""),
                     restaurant_name: a.textContent.trim()
@@ -863,33 +722,9 @@
         });
     </script>
     <script>
-        // ===== 右下角菜单按钮：点开全部餐厅，点一家直接跳过去 =====
-        var menuPopup = document.getElementById("menuPopup");
-        function openMenu() {
-            menuPopup.classList.add("open");
-            document.body.style.overflow = "hidden";
-            ygTrack("menu_button_click", {});
-        }
-        function closeMenu() {
-            menuPopup.classList.remove("open");
-            document.body.style.overflow = "";
-        }
-        menuBtn.addEventListener("click", openMenu);
-        document.getElementById("menuPopupClose").addEventListener("click", closeMenu);
-        menuPopup.addEventListener("click", function(e) { if (e.target === menuPopup) closeMenu(); });
-        document.addEventListener("keydown", function(e) { if (e.key === "Escape") closeMenu(); });
-        menuPopup.querySelectorAll("a").forEach(function(a) {
-            a.addEventListener("click", function(e) {
-                e.preventDefault();
-                var target = a.getAttribute("href");
-                closeMenu();
-                if (target === "#") {
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                    return;
-                }
-                var el = document.querySelector(target);
-                if (el) el.scrollIntoView({ behavior: "smooth" });
-            });
+        // 回到顶部点击统计（与 ygsports 同名事件）
+        document.getElementById("backToTop").addEventListener("click", function() {
+            ygTrack("back_to_top_click", {});
         });
     </script>
     <script>
