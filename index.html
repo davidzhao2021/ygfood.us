@@ -341,6 +341,54 @@
                 font-size: 15px;
             }
         }
+
+        /* ===== 配色升级 2026-12-29：与 ygsports 同系（炭灰+金，深色模式蓝灰），只改颜色不改结构 ===== */
+        h2 { border-top: none; background: linear-gradient(180deg, #e8c95a 0%, #c9a227 60%, #a07d1e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        img { border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.13); }
+        .nav { background: linear-gradient(150deg, #33333b 0%, #43434d 55%, #55555f 100%); border: 1px solid #6a6a75; border-radius: 18px; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+        .nav-cat { background: linear-gradient(180deg, #f6e27a 0%, #d4af37 55%, #aa8a2e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .nav a { background: linear-gradient(180deg, #e8c95a, #c9a227); color: #1c1c21; font-weight: bold; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+        .nav a:hover { background: linear-gradient(180deg, #f6e27a, #d4af37); }
+        .shop-note { color: #333; }
+        .carousel-btn { background: rgba(51,51,59,.85); color: #e8c95a; }
+        .carousel-btn:hover { background: rgba(51,51,59,.95); }
+        .carousel-dots button { background: #c9c9d1; }
+        .carousel-dots button.active { background: linear-gradient(180deg, #e8c95a, #c9a227); }
+        #menuBtn { background: linear-gradient(180deg, #e8c95a, #c9a227); color: #1c1c21; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+        #menuBtn:hover { background: linear-gradient(180deg, #f6e27a, #d4af37); }
+        .menu-popup-head { color: #a07d1e; }
+        .menu-popup-sheet a.to-top { color: #a07d1e; }
+        .menu-popup-list a::before { color: #c9a227; }
+        .menu-popup-list a:active { background: #faf3dd; }
+        @media (prefers-color-scheme: dark) {
+            body { background: #26313f; color: #eef3f9; }
+            .top-tip { color: #ff8a80; }
+            .shop-note { color: #eef3f9; }
+            .carousel-dots button { background: #46586e; }
+            .carousel-dots button.active { background: linear-gradient(180deg, #e8c95a, #c9a227); }
+            .menu-popup-sheet { background: #314154; box-shadow: 0 -8px 30px rgba(0,0,0,.5); }
+            .menu-popup-handle { background: #46586e; }
+            .menu-popup-head { background: #314154; color: #e8c95a; border-bottom-color: #46586e; }
+            .menu-popup-head button { background: #33445a; color: #eef3f9; }
+            .menu-popup-sheet a { color: #eef3f9; border-bottom-color: #46586e; }
+            .menu-popup-sheet a.to-top { color: #e8c95a; }
+            .menu-popup-list a::before { color: #e8c95a; }
+            .menu-popup-list a:active { background: #33445a; }
+        }
+
+        /* ===== 卡片滑动模式 2026-12-29：菜单图变卡片左右滑，卡上不加文字（与 ygsports 鞋卡同款） ===== */
+        .menu-carousel { gap: 14px; padding: 14px 4px 16px; scroll-padding-left: 4px; }
+        .menu-carousel img { flex: 0 0 85%; border-radius: 16px; box-shadow: 0 4px 14px rgba(0,0,0,.16); transform: scale(.97); transition: transform .25s ease, box-shadow .25s ease; }
+        .menu-carousel img.center { transform: scale(1.02); box-shadow: 0 10px 26px rgba(0,0,0,.25); }
+        .menu-carousel img:only-child { flex-basis: 92%; margin: 0 auto; transform: none; }
+        .carousel-btn { display: none; }
+        @media (min-width: 700px) {
+            .menu-carousel img { flex-basis: 46%; }
+            .menu-carousel img:only-child { flex-basis: 62%; }
+        }
+        @media (max-width: 500px) {
+            .menu-carousel { padding: 12px 2px 14px; }
+        }
     </style>
 </head>
 <body>
@@ -387,11 +435,21 @@
     </div>
     <!-- 隐藏：煲仔皇
     <h2 id="baozaihuang">煲仔皇</h2>
-    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/baozaihuang.jpg" alt="煲仔皇" style="max-width:100%;" loading="lazy" decoding="async">
+    <div class="carousel-wrap" data-carousel>
+        <div class="menu-carousel">
+            <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/baozaihuang.jpg" alt="煲仔皇" loading="lazy" decoding="async">
+        </div>
+        <div class="carousel-dots"></div>
+    </div>
     -->
     <h2 id="biaomei">表妹螺蛳粉</h2>
     <p class="shop-note">粉和料分开装，回家煮。</p>
-    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/biaomei.jpg" alt="表妹螺蛳粉" style="max-width:100%;" loading="lazy" decoding="async">
+    <div class="carousel-wrap" data-carousel>
+        <div class="menu-carousel">
+            <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/biaomei.jpg" alt="表妹螺蛳粉" loading="lazy" decoding="async">
+        </div>
+        <div class="carousel-dots"></div>
+    </div>
     <h2 id="dawei">大味-上海菜</h2>
     <div class="carousel-wrap" data-carousel>
         <div class="menu-carousel">
@@ -438,20 +496,45 @@
     </div>
     <h2 id="huoshangmian">火上面</h2>
     <p class="shop-note">外卖只有大份。</p>
-    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/huoshangmian_n.jpg" alt="火上面" style="max-width:100%;" loading="lazy" decoding="async">
+    <div class="carousel-wrap" data-carousel>
+        <div class="menu-carousel">
+            <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/huoshangmian_n.jpg" alt="火上面" loading="lazy" decoding="async">
+        </div>
+        <div class="carousel-dots"></div>
+    </div>
     <!-- 隐藏：老陕西安美食
     <h2 id="laoshan">老陕西安美食</h2>
-    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/laoshan_n.jpg" alt="老陕西安美食" style="max-width:100%;" loading="lazy" decoding="async">
+    <div class="carousel-wrap" data-carousel>
+        <div class="menu-carousel">
+            <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/laoshan_n.jpg" alt="老陕西安美食" loading="lazy" decoding="async">
+        </div>
+        <div class="carousel-dots"></div>
+    </div>
     -->
     <!-- 隐藏：凉皮王
     <h2 id="liangpiwang">凉皮王</h2>
-    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/liangpiwang_n.jpg" alt="凉皮王" style="max-width:100%;" loading="lazy" decoding="async">
+    <div class="carousel-wrap" data-carousel>
+        <div class="menu-carousel">
+            <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/liangpiwang_n.jpg" alt="凉皮王" loading="lazy" decoding="async">
+        </div>
+        <div class="carousel-dots"></div>
+    </div>
     -->
     <h2 id="lianxing">连杏双皮奶</h2>
-    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/shuangpinai.jpg" alt="连杏双皮奶" style="max-width:100%;" loading="lazy" decoding="async">
+    <div class="carousel-wrap" data-carousel>
+        <div class="menu-carousel">
+            <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/shuangpinai.jpg" alt="连杏双皮奶" loading="lazy" decoding="async">
+        </div>
+        <div class="carousel-dots"></div>
+    </div>
     <h2 id="liyubai">李与白包子铺</h2>
     <p class="shop-note">包子都是冷藏的，需蒸熟。</p>
-    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/libai_n.jpg" alt="李与白包子铺" style="max-width:100%;" loading="lazy" decoding="async">
+    <div class="carousel-wrap" data-carousel>
+        <div class="menu-carousel">
+            <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/libai_n.jpg" alt="李与白包子铺" loading="lazy" decoding="async">
+        </div>
+        <div class="carousel-dots"></div>
+    </div>
     <!-- 隐藏：螺小杜
     <h2 id="luoxiaodu">螺小杜</h2>
     <div class="carousel-wrap" data-carousel>
@@ -491,12 +574,27 @@
     </div>
     <h2 id="wenzhou">温州美食</h2>
     <p class="shop-note">需提前2天预订。</p>
-    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/wenzhou.jpg" alt="温州美食" style="max-width:100%;" loading="lazy" decoding="async">
+    <div class="carousel-wrap" data-carousel>
+        <div class="menu-carousel">
+            <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/wenzhou.jpg" alt="温州美食" loading="lazy" decoding="async">
+        </div>
+        <div class="carousel-dots"></div>
+    </div>
     <h2 id="xiebao">蟹宝</h2>
-    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/xiebao.jpg" alt="蟹宝" style="max-width:100%;" loading="lazy" decoding="async">
+    <div class="carousel-wrap" data-carousel>
+        <div class="menu-carousel">
+            <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/xiebao.jpg" alt="蟹宝" loading="lazy" decoding="async">
+        </div>
+        <div class="carousel-dots"></div>
+    </div>
     <!-- 隐藏：喜家德
     <h2 id="xijiade">喜家德</h2>
-    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/xijiade.jpg" alt="喜家德" style="max-width:100%;" loading="lazy" decoding="async">
+    <div class="carousel-wrap" data-carousel>
+        <div class="menu-carousel">
+            <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/xijiade.jpg" alt="喜家德" loading="lazy" decoding="async">
+        </div>
+        <div class="carousel-dots"></div>
+    </div>
     -->
 <h2 id="yazhaifuren">鸭寨夫人</h2>
     <p class="shop-note">真空包装。</p>
@@ -522,7 +620,12 @@
         <div class="carousel-dots"></div>
     </div>
     <h2 id="ziyan">紫燕百味鸡</h2>
-    <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/ziyan_nn.jpg" alt="紫燕百味鸡" style="max-width:100%;" loading="lazy" decoding="async">
+    <div class="carousel-wrap" data-carousel>
+        <div class="menu-carousel">
+            <img src="https://raw.githubusercontent.com/davidzhao2021/ygfood.us/main/ziyan_nn.jpg" alt="紫燕百味鸡" loading="lazy" decoding="async">
+        </div>
+        <div class="carousel-dots"></div>
+    </div>
             <button id="menuBtn" title="菜单">菜单</button>
     <div id="menuPopup" aria-hidden="true">
         <div class="menu-popup-sheet">
@@ -625,6 +728,7 @@
                 dotsBox.appendChild(d);
             });
             const dots = Array.from(dotsBox.querySelectorAll("button"));
+            if (slides.length < 2) dotsBox.style.display = "none";
 
             function stepWidth() {
                 if (slides.length < 2) return track.clientWidth;
@@ -637,6 +741,7 @@
             }
             function render() {
                 dots.forEach(function(d, i) { d.classList.toggle("active", i === index); });
+                slides.forEach(function(s, i) { s.classList.toggle("center", i === index); });
                 if (prev) prev.style.opacity = index === 0 ? "0.35" : "1";
                 if (next) next.style.opacity = index === slides.length - 1 ? "0.35" : "1";
                 if (index !== savedIndex) { savedIndex = index; storeSet(storeKey, String(index)); }
