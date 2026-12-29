@@ -275,6 +275,13 @@
             .nav { background: #314154; border-color: #46586e; }
             .nav-cat { color: #e8c95a; }
         }
+
+        /* ===== 点照片放大，再点还原 2026-12-29 ===== */
+        .menu-carousel img { cursor: zoom-in; }
+        #lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.92); display: none; overflow-y: auto; -webkit-overflow-scrolling: touch; z-index: 2000; cursor: zoom-out; }
+        #lightbox.open { display: block; }
+        #lightbox img { width: 100%; max-width: 900px; height: auto; margin: 0 auto; display: block; border-radius: 0; box-shadow: none; }
+        #lightbox .lb-close { position: fixed; top: 14px; right: 18px; color: #fff; font-size: 34px; line-height: 1; background: rgba(0,0,0,.45); border: none; border-radius: 50%; width: 44px; height: 44px; cursor: pointer; z-index: 2001; }
     </style>
 </head>
 <body>
@@ -737,5 +744,33 @@
         });
     </script>
 
+    <div id="lightbox"><button class="lb-close" type="button" aria-label="关闭">&times;</button><img alt=""></div>
+    <script>
+        // 点菜单照片放大到全屏，再点任意处还原
+        (function () {
+            var lb = document.getElementById("lightbox");
+            var lbImg = lb.querySelector("img");
+            document.addEventListener("click", function (e) {
+                if (lb.classList.contains("open")) {
+                    lb.classList.remove("open");
+                    lbImg.src = "";
+                    document.body.style.overflow = "";
+                } else if (e.target.matches(".menu-carousel img")) {
+                    lbImg.src = e.target.src;
+                    lbImg.alt = e.target.alt;
+                    lb.scrollTop = 0;
+                    lb.classList.add("open");
+                    document.body.style.overflow = "hidden";
+                }
+            });
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape" && lb.classList.contains("open")) {
+                    lb.classList.remove("open");
+                    lbImg.src = "";
+                    document.body.style.overflow = "";
+                }
+            });
+        })();
+    </script>
 </body>
 </html>
